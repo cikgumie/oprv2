@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Laporan Program</title>
+    <!-- Memuatkan Pustaka Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Gaya tambahan untuk cetakan dan elemen UI khas */
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            #report-view-section { display: block !important; }
+            .main-container { display: none !important; }
+            .report-a4 {
+                box-shadow: none !important; margin: 0 !important; width: 100% !important;
+                min-height: auto !important; padding: 0 !important; border: none !important;
+            }
+        }
+        .report-a4 { width: 210mm; min-height: 297mm; }
+        /* Custom animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 to-slate-200 font-sans text-slate-800 antialiased">
+
+    <div class="main-container max-w-6xl mx-auto p-4 sm:p-6 lg:p-8">
+        <header class="mb-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-blue-700 text-center mb-4">Sistem Laporan Program</h1>
+            <nav class="flex gap-2 justify-center">
+                <button id="tab-borang" class="tab-button flex-1 max-w-xs p-4 font-semibold rounded-lg shadow-md transition-all duration-300">
+                    <i class="fas fa-file-alt mr-2"></i>Borang Laporan
+                </button>
+                <button id="tab-senarai" class="tab-button flex-1 max-w-xs p-4 font-semibold rounded-lg shadow-md transition-all duration-300">
+                    <i class="fas fa-list mr-2"></i>Senarai Laporan
+                </button>
+            </nav>
+        </header>
+
+        <!-- SEKSYEN BORANG -->
+        <section id="borang-section" class="fade-in">
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-xl ring-1 ring-slate-200">
+                <h2 class="text-2xl font-bold text-blue-600 border-b border-slate-200 pb-4 mb-6 flex items-center">
+                    <i class="fas fa-edit mr-2 text-blue-500"></i>Borang Laporan Program
+                </h2>
+                <form id="main-form" novalidate class="space-y-10">
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-700 mb-4 flex items-center">
+                            <i class="fas fa-info-circle mr-2 text-blue-500"></i>Maklumat Program
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-group md:col-span-2">
+                                <label for="program" class="form-label">Nama Program <span class="text-red-500">*</span></label>
+                                <input type="text" id="program" name="program" class="form-input" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group md:col-span-2">
+                                <label for="objektif" class="form-label">Objektif <span class="text-red-500">*</span></label>
+                                <textarea id="objektif" name="objektif" rows="3" class="form-input" required></textarea>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="kategori" class="form-label">Kategori <span class="text-red-500">*</span></label>
+                                <select id="kategori" name="kategori" class="form-input" required>
+                                    <option value="">-- Sila Pilih --</option>
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="bidang" class="form-label">Bidang <span class="text-red-500">*</span></label>
+                                <select id="bidang" name="bidang" class="form-input" required>
+                                    <option value="">-- Sila Pilih --</option>
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="tarikhMula" class="form-label">Tarikh Mula <span class="text-red-500">*</span></label>
+                                <input type="date" id="tarikhMula" name="tarikhMula" class="form-input" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="tarikhTamat" class="form-label">Tarikh Tamat <span class="text-red-500">*</span></label>
+                                <input type="date" id="tarikhTamat" name="tarikhTamat" class="form-input" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="tempat" class="form-label">Tempat</label>
+                                <input type="text" id="tempat" name="tempat" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="anjuran" class="form-label">Anjuran</label>
+                                <input type="text" id="anjuran" name="anjuran" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="sasaran" class="form-label">Sasaran</label>
+                                <input type="text" id="sasaran" name="sasaran" class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="sumberKewangan" class="form-label">Sumber Kewangan</label>
+                                <input type="text" id="sumberKewangan" name="sumberKewangan" class="form-input">
+                            </div>
+                            <div class="form-group md:col-span-2">
+                                <label for="kehadiran" class="form-label">Jumlah Kehadiran</label>
+                                <input type="number" id="kehadiran" name="kehadiran" min="0" class="form-input">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-700 mb-4 flex items-center">
+                            <i class="fas fa-chart-bar mr-2 text-blue-500"></i>Analisis & Cadangan
+                        </h3>
+                        <div class="grid grid-cols-1 gap-6">
+                            <div class="form-group">
+                                <label for="kekuatan" class="form-label">Kekuatan Program</label>
+                                <textarea id="kekuatan" name="kekuatan" rows="4" class="form-input"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="kelemahan" class="form-label">Kelemahan Program</label>
+                                <textarea id="kelemahan" name="kelemahan" rows="4" class="form-input"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="cadangan" class="form-label">Cadangan Penambahbaikan</label>
+                                <textarea id="cadangan" name="cadangan" rows="4" class="form-input"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-semibold text-slate-700 mb-4 flex items-center">
+                            <i class="fas fa-evidence mr-2 text-blue-500"></i>Bukti & Penyedia
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="form-group md:col-span-2">
+                                <label class="form-label">Gambar (Klik untuk muat naik / buka kamera)</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
+                                    <div class="image-upload-container relative">
+                                        <input type="file" id="gambar1" accept="image/*" class="hidden">
+                                        <label for="gambar1" class="cursor-pointer">
+                                            <img id="preview1" class="image-preview" src="https://placehold.co/300x200/e8e8e8/999?text=Gambar+1">
+                                        </label>
+                                        <button type="button" class="remove-image absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 text-xs hidden"><i class="fas fa-times"></i></button>
+                                    </div>
+                                    <div class="image-upload-container relative">
+                                        <input type="file" id="gambar2" accept="image/*" class="hidden">
+                                        <label for="gambar2" class="cursor-pointer">
+                                            <img id="preview2" class="image-preview" src="https://placehold.co/300x200/e8e8e8/999?text=Gambar+2">
+                                        </label>
+                                        <button type="button" class="remove-image absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 text-xs hidden"><i class="fas fa-times"></i></button>
+                                    </div>
+                                    <div class="image-upload-container relative">
+                                        <input type="file" id="gambar3" accept="image/*" class="hidden">
+                                        <label for="gambar3" class="cursor-pointer">
+                                            <img id="preview3" class="image-preview" src="https://placehold.co/300x200/e8e8e8/999?text=Gambar+3">
+                                        </label>
+                                        <button type="button" class="remove-image absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 text-xs hidden"><i class="fas fa-times"></i></button>
+                                    </div>
+                                    <div class="image-upload-container relative">
+                                        <input type="file" id="gambar4" accept="image/*" class="hidden">
+                                        <label for="gambar4" class="cursor-pointer">
+                                            <img id="preview4" class="image-preview" src="https://placehold.co/300x200/e8e8e8/999?text=Gambar+4">
+                                        </label>
+                                        <button type="button" class="remove-image absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 text-xs hidden"><i class="fas fa-times"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="disediakanOleh" class="form-label">Disediakan Oleh <span class="text-red-500">*</span></label>
+                                <select id="disediakanOleh" name="disediakanOleh" class="form-input" required>
+                                    <option value="">-- Sila Pilih --</option>
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="jawatan" class="form-label">Jawatan</label>
+                                <input type="text" id="jawatan" name="jawatan" class="form-input">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4 mt-8 border-t border-slate-200 pt-6 justify-end">
+                        <button type="reset" id="btnReset" class="btn btn-secondary"><i class="fas fa-undo mr-2"></i>Reset Borang</button>
+                        <button type="submit" id="btnSimpan" class="btn btn-primary"><i class="fas fa-save mr-2"></i>Simpan & Jana PDF</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- SEKSYEN SENARAI LAPORAN -->
+        <section id="senarai-section" style="display: none;" class="fade-in">
+            <div class="bg-white p-6 sm:p-8 rounded-xl shadow-xl ring-1 ring-slate-200">
+                <h2 class="text-2xl font-bold text-blue-600 border-b border-slate-200 pb-4 mb-6 flex items-center">
+                    <i class="fas fa-dashboard mr-2 text-blue-500"></i>Papan Pemuka & Senarai Laporan
+                </h2>
+                <div id="dashboard-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8"></div>
+                <h3 class="text-xl font-semibold text-slate-700 mb-4 flex items-center">
+                    <i class="fas fa-history mr-2 text-blue-500"></i>Sejarah Laporan
+                </h3>
+                <div id="laporan-list-container" class="space-y-4">Memuatkan senarai...</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full text-white font-semibold shadow-lg opacity-0 invisible transition-all duration-500 transform scale-95"></div>
+
+    <script>
+        tailwind.config = { 
+            theme: { 
+                extend: { 
+                    colors: { primary: '#3b82f6', secondary: '#64748b' },
+                    boxShadow: { 'xl': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)' }
+                } 
+            } 
+        }
+        const formInputClasses = 'w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition duration-200 bg-white';
+        const formLabelClasses = 'block mb-2 text-sm font-medium text-slate-600';
+        const btnClasses = 'px-6 py-3 rounded-lg font-semibold text-white transition-transform duration-200 active:scale-95 shadow-md';
+        const btnPrimaryClasses = 'bg-primary hover:bg-blue-700 disabled:bg-blue-300 disabled:cursor-not-allowed';
+        const btnSecondaryClasses = 'bg-secondary hover:bg-slate-700';
+        const tabButtonClasses = 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
+        const tabButtonActiveClasses = 'bg-primary text-white border-primary shadow-lg';
+
+        // PENTING: GANTIKAN DENGAN URL DEPLOYMENT TERKINI ANDA SELEPAS MEMBUAT DEPLOYMENT BARU
+        const BASE_URL = "https://script.google.com/macros/s/AKfycbzIHCZcIWKkSGxy9oaAcUSMOwKQZokzlsMg1YMVf7ExJZSkTVHPRPHGbBJyAKWMv0Ps/exec";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTailwindClasses();
+            fetchInitialData();
+            setupEventListeners();
+            switchTab('borang');
+        });
+        
+        function applyTailwindClasses() {
+            document.querySelectorAll('.form-input').forEach(el => el.className += ` ${formInputClasses}`);
+            document.querySelectorAll('.form-label').forEach(el => el.className += ` ${formLabelClasses}`);
+            document.querySelectorAll('.btn').forEach(el => el.className += ` ${btnClasses}`);
+            document.querySelectorAll('.btn-primary').forEach(el => el.className += ` ${btnPrimaryClasses}`);
+            document.querySelectorAll('.btn-secondary').forEach(el => el.className += ` ${btnSecondaryClasses}`);
+            document.querySelectorAll('.tab-button').forEach(el => el.className += ` ${tabButtonClasses}`);
+            document.querySelectorAll('.image-preview').forEach(el => el.className = 'w-full h-40 object-cover border-2 border-dashed border-slate-300 rounded-lg hover:border-primary transition duration-200');
+            document.querySelectorAll('.error-message').forEach(el => el.className = 'text-red-600 text-xs mt-1 hidden');
+        }
+
+        function fetchFromServer(action, params = {}) {
+            const url = new URL(BASE_URL);
+            url.searchParams.append('action', action);
+            for (const key in params) { url.searchParams.append(key, params[key]); }
+            return fetch(url).then(res => res.json()).then(result => {
+                if (result.ok) return result.data;
+                throw new Error(result.message);
+            });
+        }
+
+        function fetchInitialData() {
+            fetchFromServer('getData')
+                .then(data => {
+                    populateDropdown('kategori', data.kategori);
+                    populateDropdown('bidang', data.bidang);
+                    populateDropdown('disediakanOleh', data.users);
+                })
+                .catch(err => showToast(`Ralat memuat data: ${err.message}`, 'error'));
+        }
+
+        function populateDropdown(elementId, data) {
+            const select = document.getElementById(elementId);
+            if (!select) return;
+            while (select.options.length > 1) { select.remove(1); }
+            data.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item[0];
+                option.textContent = item[0];
+                select.appendChild(option);
+            });
+        }
+
+        function setupEventListeners() {
+            document.getElementById('tab-borang').addEventListener('click', () => switchTab('borang'));
+            document.getElementById('tab-senarai').addEventListener('click', () => switchTab('senarai'));
+            document.getElementById('main-form').addEventListener('submit', handleFormSubmit);
+            document.getElementById('main-form').addEventListener('reset', handleFormReset);
+            for (let i = 1; i <= 4; i++) {
+                const input = document.getElementById(`gambar${i}`);
+                const preview = document.getElementById(`preview${i}`);
+                const removeBtn = input.parentElement.querySelector('.remove-image');
+                input.addEventListener('change', e => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = event => {
+                            preview.src = event.target.result;
+                            removeBtn.classList.remove('hidden');
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+                removeBtn.addEventListener('click', () => {
+                    input.value = '';
+                    preview.src = `https://placehold.co/300x200/e8e8e8/999?text=Gambar+${i}`;
+                    removeBtn.classList.add('hidden');
+                });
+            }
+        }
+
+        function switchTab(tabName) {
+            document.getElementById('borang-section').style.display = 'none';
+            document.getElementById('senarai-section').style.display = 'none';
+            document.getElementById('tab-borang').classList.remove(...tabButtonActiveClasses.split(' '));
+            document.getElementById('tab-senarai').classList.remove(...tabButtonActiveClasses.split(' '));
+            document.getElementById('tab-borang').classList.add(...tabButtonClasses.split(' '));
+            document.getElementById('tab-senarai').classList.add(...tabButtonClasses.split(' '));
+
+            document.getElementById(`${tabName}-section`).style.display = 'block';
+            const activeTab = document.getElementById(`tab-${tabName}`);
+            activeTab.classList.remove(...tabButtonClasses.split(' '));
+            activeTab.classList.add(...tabButtonActiveClasses.split(' '));
+
+            if (tabName === 'senarai') fetchLaporanList();
+        }
+
+        function fetchLaporanList() {
+            const listContainer = document.getElementById('laporan-list-container');
+            const dashboardContainer = document.getElementById('dashboard-container');
+            listContainer.innerHTML = '<div class="text-center text-slate-500 flex items-center justify-center"><i class="fas fa-spinner fa-spin mr-2"></i>Memuatkan senarai...</div>';
+            dashboardContainer.innerHTML = '';
+
+            fetchFromServer('getLaporanList')
+                .then(reports => {
+                    const kategoriCounts = {};
+                    const bidangCounts = {};
+                    reports.forEach(report => {
+                        const kategori = report['Kategori'];
+                        const bidang = report['Bidang'];
+                        if (kategori) kategoriCounts[kategori] = (kategoriCounts[kategori] || 0) + 1;
+                        if (bidang) bidangCounts[bidang] = (bidangCounts[bidang] || 0) + 1;
+                    });
+                    renderDashboard(kategoriCounts, bidangCounts);
+
+                    listContainer.innerHTML = '';
+                    if (reports.length === 0) { listContainer.innerHTML = '<div class="text-center text-slate-500">Tiada laporan dijumpai.</div>'; return; }
+                    reports.forEach(report => {
+                        const item = document.createElement('div');
+                        item.className = 'flex justify-between items-center p-4 border border-slate-200 rounded-lg hover:bg-slate-50 transition duration-200';
+                        item.innerHTML = `<div class="flex flex-col"><strong class="font-semibold text-slate-700">${report['Program']}</strong><span class="text-sm text-slate-500">${new Date(report['Tarikh Mula']).toLocaleDateString('ms-MY')} &bull; ${report['Disediakan Oleh']}</span></div>
+                                        <a href="${report['Pautan PDF']}" target="_blank" class="btn btn-secondary text-sm !px-4 !py-2"><i class="fas fa-file-pdf mr-2"></i>Buka PDF</a>`;
+                        listContainer.appendChild(item);
+                    });
+                })
+                .catch(err => { listContainer.innerHTML = `<div class="text-center text-red-500">Gagal memuatkan senarai: ${err.message}</div>`; showToast(err.message, 'error'); });
+        }
+        
+        function renderDashboard(kategoriData, bidangData) {
+            const dashboardContainer = document.getElementById('dashboard-container');
+            const createCard = (title, data) => {
+                let contentHtml = '';
+                const sortedData = Object.entries(data).sort(([,a],[,b]) => b-a);
+                if (sortedData.length === 0) { contentHtml = '<p class="text-slate-500 text-sm">Tiada data.</p>'; }
+                else { 
+                    sortedData.forEach(([key, value]) => { 
+                        const percentage = (value / sortedData.reduce((sum, [,v]) => sum + v, 0)) * 100;
+                        contentHtml += `<div class="flex justify-between items-center text-sm py-2">
+                            <span class="text-slate-600">${key}</span>
+                            <div class="flex items-center">
+                                <div class="bg-blue-100 h-2 rounded-full mr-2" style="width: ${percentage * 2}px;"></div>
+                                <span class="font-bold text-primary bg-blue-100 px-2 py-0.5 rounded-full">${value}</span>
+                            </div>
+                        </div>`; 
+                    }); 
+                }
+                return `<div class="bg-slate-50 p-5 rounded-lg border border-slate-200 shadow-sm"><h3 class="font-bold text-slate-700 border-b border-slate-300 pb-3 mb-3">${title}</h3><div class="space-y-2">${contentHtml}</div></div>`;
+            };
+            dashboardContainer.innerHTML = createCard('Analisis Mengikut Kategori', kategoriData) + createCard('Analisis Mengikut Bidang', bidangData);
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            if (!validateForm()) { showToast('Sila perbetulkan ralat pada borang.', 'error'); return; }
+            showSpinner(true);
+            const data = Object.fromEntries(new FormData(event.target).entries());
+            for (let i = 1; i <= 4; i++) {
+                const fileInput = document.getElementById(`gambar${i}`);
+                data[`gambar${i}`] = fileInput.files[0] ? await fileToBase64(fileInput.files[0]) : null;
+            }
+            fetch(BASE_URL, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+            .then(res => res.json()).then(result => {
+                if (result.ok) { showToast(result.message, 'success'); event.target.reset(); handleFormReset(); } else throw new Error(result.message);
+            })
+            .catch(err => showToast(`Ralat Pelayan: ${err.message}`, 'error'))
+            .finally(() => showSpinner(false));
+        }
+        
+        const fileToBase64 = file => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = () => resolve({ name: file.name, type: file.type, base64: reader.result });
+            reader.onerror = error => reject(error);
+        });
+
+        function handleFormReset() {
+            clearAllValidations();
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`preview${i}`).src = `https://placehold.co/300x200/e8e8e8/999?text=Gambar+${i}`;
+                document.getElementById(`gambar${i}`).parentElement.querySelector('.remove-image').classList.add('hidden');
+            }
+        }
+        
+        function validateForm() {
+            clearAllValidations();
+            let isValid = true;
+            const requiredFields = ['program', 'objektif', 'kategori', 'bidang', 'tarikhMula', 'tarikhTamat', 'disediakanOleh'];
+            requiredFields.forEach(id => {
+                const input = document.getElementById(id);
+                if (!input.value.trim()) { showValidationError(input, 'Medan ini wajib diisi.'); isValid = false; }
+            });
+            const tarikhMula = document.getElementById('tarikhMula');
+            const tarikhTamat = document.getElementById('tarikhTamat');
+            if (tarikhMula.value && tarikhTamat.value && tarikhTamat.value < tarikhMula.value) { showValidationError(tarikhTamat, 'Tarikh tamat tidak boleh sebelum tarikh mula.'); isValid = false; }
+            if (!isValid) document.querySelector('.border-red-500').focus();
+            return isValid;
+        }
+        function showValidationError(inputElement, message) {
+            inputElement.classList.add('border-red-500', 'ring-red-500');
+            const errorDiv = inputElement.parentElement.querySelector('.error-message');
+            if (errorDiv) { errorDiv.textContent = message; errorDiv.classList.remove('hidden'); }
+        }
+        function clearAllValidations() {
+            document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500', 'ring-red-500'));
+            document.querySelectorAll('.error-message').forEach(el => el.classList.add('hidden'));
+        }
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('bg-green-500', 'bg-red-500', 'opacity-0', 'invisible', 'scale-95');
+            toast.classList.add(type === 'success' ? 'bg-green-500' : 'bg-red-500');
+            toast.classList.add('opacity-100', 'visible', 'scale-100');
+            setTimeout(() => { toast.classList.add('opacity-0', 'invisible', 'scale-95'); }, 3000);
+        }
+        function showSpinner(show) {
+            const btn = document.getElementById('btnSimpan');
+            btn.disabled = show;
+            btn.innerHTML = show ? '<i class="fas fa-spinner fa-spin mr-2"></i>Menyimpan...' : '<i class="fas fa-save mr-2"></i>Simpan & Jana PDF';
+        }
+    </script>
+</body>
+</html>
